@@ -115,33 +115,36 @@ export function FooterSection({ onQuickLinkClick, onLogoClick }: FooterSectionPr
 
             <div className="flex items-center gap-4">
               {/* LinkedIn */}
-              <button
-                type="button"
-                aria-label="LinkedIn"
-                onClick={() => onQuickLinkClick('LinkedIn')}
-                className="w-10 h-10 rounded-full bg-white text-[#02032A] hover:bg-[#FE9000] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              <a
+                href="https://www.linkedin.com/company/yusfook-consulting-and-associate-limited/home/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Yusfook Consulting on LinkedIn"
+                className="w-10 h-10 rounded-full bg-white text-[#02032A] hover:bg-[#FE9000] hover:text-white flex items-center justify-center transition-colors"
               >
                 <span className="text-[15px] font-extrabold leading-none">in</span>
-              </button>
+              </a>
 
-              {/* YouTube */}
-              <button
-                type="button"
-                aria-label="YouTube"
-                onClick={() => onQuickLinkClick('YouTube')}
-                className="w-10 h-10 rounded-full bg-white text-[#02032A] hover:bg-[#FE9000] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              {/* TikTok */}
+              <a
+                href="https://www.tiktok.com/@yusfook_ltd?_r=1&_t=ZS-9CSnz9RwiG4"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Yusfook Consulting on TikTok"
+                className="w-10 h-10 rounded-full bg-white text-[#02032A] hover:bg-[#FE9000] hover:text-white flex items-center justify-center transition-colors"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
-                  <path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C1.9 8.9 1.9 12 1.9 12s0 3.1.5 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.5-1.7.5-4.8.5-4.8s0-3.1-.5-4.8ZM10 15.1V8.9L15.4 12 10 15.1Z" />
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z" />
                 </svg>
-              </button>
+              </a>
 
               {/* Instagram */}
-              <button
-                type="button"
-                aria-label="Instagram"
-                onClick={() => onQuickLinkClick('Instagram')}
-                className="w-10 h-10 rounded-full bg-white text-[#02032A] hover:bg-[#FE9000] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              <a
+                href="https://www.instagram.com/yusfook_ltd?gwpx=MTRxeXR0bWVuOWw5dA=="
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Yusfook Consulting on Instagram"
+                className="w-10 h-10 rounded-full bg-white text-[#02032A] hover:bg-[#FE9000] hover:text-white flex items-center justify-center transition-colors"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -155,19 +158,20 @@ export function FooterSection({ onQuickLinkClick, onLogoClick }: FooterSectionPr
                   <circle cx="12" cy="12" r="3.5" />
                   <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
                 </svg>
-              </button>
+              </a>
 
               {/* Facebook */}
-              <button
-                type="button"
-                aria-label="Facebook"
-                onClick={() => onQuickLinkClick('Facebook')}
-                className="w-10 h-10 rounded-full bg-white text-[#02032A] hover:bg-[#FE9000] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              <a
+                href="https://www.facebook.com/share/1EJHTFkmPh/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Yusfook Consulting on Facebook"
+                className="w-10 h-10 rounded-full bg-white text-[#02032A] hover:bg-[#FE9000] hover:text-white flex items-center justify-center transition-colors"
               >
                 <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4" aria-hidden="true">
                   <path d="M12 2.2A9.8 9.8 0 0 0 2.2 12c0 4.9 3.6 9 8.3 9.7v-6.9H8v-2.8h2.5V9.8c0-2.5 1.5-3.8 3.7-3.8 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.5v1.9h2.7l-.4 2.8h-2.3v6.9A9.8 9.8 0 0 0 21.8 12 9.8 9.8 0 0 0 12 2.2Z" />
                 </svg>
-              </button>
+              </a>
             </div>
           </div>
         </div>
@@ -176,7 +180,7 @@ export function FooterSection({ onQuickLinkClick, onLogoClick }: FooterSectionPr
       {/* Bottom Copyright Strip */}
       <div className="w-full bg-[#FDFDFD] py-6 px-6 text-center">
         <p className="text-[14.5px] font-medium text-[#020320]">
-          Copyright @2025 YUSFOOK. All rights reserved
+          Copyright @2027 YUSFOOK. All rights reserved
         </p>
       </div>
     </footer>

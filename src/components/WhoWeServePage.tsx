@@ -82,7 +82,7 @@ const CLIENT_SEGMENTS: ClientSegment[] = [
     id: 'ajo-circles',
     category: 'Communities',
     title: 'Rotational Savings Circles',
-    serviceMatch: 'Digital Ajo',
+    serviceMatch: 'Digital Ajo – The YUSCIRCLE',
     description:
       'Traditional savings groups modernizing record-keeping and contribution tracking so members build wealth with clarity and trust.',
     focusAreas: ['Digital Record-Keeping', 'Group Accountability', 'Scalable Trust'],

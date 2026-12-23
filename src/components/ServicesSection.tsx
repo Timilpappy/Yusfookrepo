@@ -34,7 +34,7 @@ export const SERVICES_LIST = [
     id: 'incubation',
     title: 'Incubation Center & Knowledge Platform',
     description:
-      "We often smart people and promising startups with great idea , but they lack access to proper a, data, practical's learning, and good mentors. Because of this, many of their ideas don't make real impact.",
+      'We often meet talented people and promising startups with great ideas, but they lack access to reliable data, practical learning, and experienced mentors. Without that support, many strong ideas struggle to create real impact.',
     icon: <ServiceIncubationIcon />,
   },
   {
@@ -46,9 +46,9 @@ export const SERVICES_LIST = [
   },
   {
     id: 'digital-ajo',
-    title: 'Digital Ajo',
+    title: 'Digital Ajo – The YUSCIRCLE',
     description:
-      'Rotational savings schemes remain powerful but without structure, they are vulnerable to abuse and failure. Digital Ajo was developed in response to recurring challenges around record-keeping, trust and scalability.',
+      'Digital Ajo (Adashe, Isusu) brings structured record-keeping, verified member accountability, and transparent payout schedules to traditional rotational savings—so every circle runs on trust backed by clear rules.',
     icon: <ServiceDigitalAjoIcon />,
   },
 ];

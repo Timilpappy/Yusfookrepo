@@ -3,6 +3,8 @@ import { ChevronDown, Mail, User } from 'lucide-react';
 import { ArrowRightLong } from './Icons';
 import { SERVICES_LIST } from './ServicesSection';
 
+const COMPANY_EMAIL = 'info@yusfookltd.com';
+
 interface ConsultationSectionProps {
   preselectedService: string;
   nameInputRef: React.RefObject<HTMLInputElement | null>;
@@ -16,28 +18,57 @@ export function ConsultationSection({
   const [email, setEmail] = useState('');
   const [service, setService] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
     if (preselectedService) {
       setService(preselectedService);
       setSubmitted(false);
+      setError(null);
+      setFallbackMailto(null);
     }
   }, [preselectedService]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const buildMailtoUrl = (data: {
+    name: string;
+    email: string;
+    service: string;
+    message: string;
+  }) => {
+    const subject = `Consultation Request: ${data.service} — ${data.name}`;
+    const body = [
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Service: ${data.service}`,
+      '',
+      'Message:',
+      data.message || '(No additional message provided)',
+    ].join('\n');
+    return `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setFallbackMailto(null);
+    setSubmitted(false);
 
-    if (!name.trim()) {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (!trimmedName) {
       setError('Please enter your name.');
       nameInputRef.current?.focus();
       return;
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email.trim())) {
+    const emailRegex = /^[^\s@<>\r\n]+@[^\s@<>\r\n]+\.[^\s@<>\r\n]+$/;
+    if (!emailRegex.test(trimmedEmail)) {
       setError('Please enter a valid email address.');
       return;
     }
@@ -47,11 +78,137 @@ export function ConsultationSection({
       return;
     }
 
-    setSubmitted(true);
-    setName('');
-    setEmail('');
-    setService('');
-    setMessage('');
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('/api/consultation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          service,
+          message: trimmedMessage,
+          website,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        configured?: boolean;
+        error?: string;
+      };
+
+      if (response.ok && data.ok) {
+        setSubmitted(true);
+        setName('');
+        setEmail('');
+        setService('');
+        setMessage('');
+        setWebsite('');
+        return;
+      }
+
+      if (data.configured === false) {
+        // Silent honeypot protection before forwarding externally
+        if (website.trim().length > 0) {
+          setSubmitted(true);
+          return;
+        }
+
+        const fsResponse = await fetch(`https://formsubmit.co/ajax/${COMPANY_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            service,
+            message: trimmedMessage || '(No additional message provided)',
+            _subject: `New Consultation Request: ${service} — ${trimmedName}`,
+            _replyto: trimmedEmail,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        });
+
+        const fsData = (await fsResponse.json().catch(() => ({}))) as {
+          success?: boolean | string;
+          message?: string;
+        };
+
+        const isSuccess = fsData.success === true || fsData.success === 'true';
+        const needsActivation =
+          typeof fsData.message === 'string' && /activat/i.test(fsData.message);
+
+        if (fsResponse.ok && isSuccess) {
+          setSubmitted(true);
+          setName('');
+          setEmail('');
+          setService('');
+          setMessage('');
+          setWebsite('');
+          return;
+        }
+
+        if (needsActivation) {
+          setError(
+            `One-time setup sent: check the inbox (and spam folder) for ${COMPANY_EMAIL} and click "Activate Form". After that, every submission arrives automatically.`
+          );
+          setFallbackMailto(
+            buildMailtoUrl({
+              name: trimmedName,
+              email: trimmedEmail,
+              service,
+              message: trimmedMessage,
+            })
+          );
+          return;
+        }
+
+        setError(
+          fsData.message ||
+            `We could not deliver your request right now. Please send it directly to ${COMPANY_EMAIL} below.`
+        );
+        setFallbackMailto(
+          buildMailtoUrl({
+            name: trimmedName,
+            email: trimmedEmail,
+            service,
+            message: trimmedMessage,
+          })
+        );
+        return;
+      }
+
+      setError(
+        data.error ||
+          `We could not send your request right now. Please try again or email ${COMPANY_EMAIL} directly.`
+      );
+      setFallbackMailto(
+        buildMailtoUrl({
+          name: trimmedName,
+          email: trimmedEmail,
+          service,
+          message: trimmedMessage,
+        })
+      );
+    } catch {
+      setError(
+        'Unable to reach the mail service right now. You can send your request directly via your email app below.'
+      );
+      setFallbackMailto(
+        buildMailtoUrl({
+          name: trimmedName,
+          email: trimmedEmail,
+          service,
+          message: trimmedMessage,
+        })
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -80,15 +237,30 @@ export function ConsultationSection({
               </h3>
 
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                {/* Hidden honeypot field for spam protection */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="consultation-website">Website</label>
+                  <input
+                    id="consultation-website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="relative">
                     <input
                       ref={nameInputRef}
                       type="text"
                       value={name}
+                      maxLength={120}
                       onChange={(e) => {
                         setName(e.target.value);
                         if (submitted) setSubmitted(false);
+                        if (error) setError(null);
                       }}
                       placeholder="Your Name"
                       aria-label="Your Name"
@@ -104,9 +276,11 @@ export function ConsultationSection({
                     <input
                       type="email"
                       value={email}
+                      maxLength={200}
                       onChange={(e) => {
                         setEmail(e.target.value);
                         if (submitted) setSubmitted(false);
+                        if (error) setError(null);
                       }}
                       placeholder="Email Address"
                       aria-label="Email Address"
@@ -125,6 +299,7 @@ export function ConsultationSection({
                     onChange={(e) => {
                       setService(e.target.value);
                       if (submitted) setSubmitted(false);
+                      if (error) setError(null);
                     }}
                     aria-label="Choose Services"
                     className={`w-full h-[54px] bg-[#EBEBEB] rounded-[14px] pl-5 pr-12 text-[15px] font-medium appearance-none cursor-pointer focus:outline-2 focus:outline-[#FE9000] transition-shadow ${
@@ -147,6 +322,7 @@ export function ConsultationSection({
                 <div>
                   <textarea
                     value={message}
+                    maxLength={4000}
                     onChange={(e) => {
                       setMessage(e.target.value);
                       if (submitted) setSubmitted(false);
@@ -158,9 +334,21 @@ export function ConsultationSection({
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-[14px] font-medium text-red-600">
-                    {error}
-                  </p>
+                  <div
+                    role="alert"
+                    className="text-[14px] font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-[12px] px-4 py-3 space-y-2.5"
+                  >
+                    <p>{error}</p>
+                    {fallbackMailto && (
+                      <a
+                        href={fallbackMailto}
+                        className="inline-flex items-center gap-2 font-semibold text-[#020320] underline underline-offset-2 hover:text-[#B86200]"
+                      >
+                        <Mail className="w-4 h-4" aria-hidden="true" />
+                        <span>Send directly to {COMPANY_EMAIL}</span>
+                      </a>
+                    )}
+                  </div>
                 )}
 
                 {submitted && (
@@ -168,21 +356,22 @@ export function ConsultationSection({
                     role="status"
                     className="text-[14px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-[12px] px-4 py-3"
                   >
-                    Thank you. Your consultation request has been received—our team will get back
-                    to you within 24 hours.
+                    Thank you. Your consultation request has been sent to {COMPANY_EMAIL}—our team
+                    will get back to you within 24 hours.
                   </p>
                 )}
 
                 <button
                   type="submit"
-                  className="w-full h-[54px] bg-[#FE9000] hover:bg-[#E58100] active:scale-[0.995] text-white font-semibold text-[13px] tracking-[0.04em] rounded-[14px] flex items-center justify-center gap-3.5 shadow-sm transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE9000]"
+                  disabled={isSubmitting}
+                  className="w-full h-[54px] bg-[#FE9000] hover:bg-[#E58100] disabled:opacity-70 disabled:cursor-not-allowed active:scale-[0.995] text-white font-semibold text-[13px] tracking-[0.04em] rounded-[14px] flex items-center justify-center gap-3.5 shadow-sm transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FE9000]"
                 >
-                  <span>GET CONSULTATION</span>
-                  <ArrowRightLong className="w-6 h-3.5" />
+                  <span>{isSubmitting ? 'SENDING REQUEST...' : 'GET CONSULTATION'}</span>
+                  {!isSubmitting && <ArrowRightLong className="w-6 h-3.5" />}
                 </button>
 
                 <p className="pt-1 text-[14.5px] font-semibold text-[#3B3B45]">
-                  We typically respond within 24 hours.
+                  Notifications go to {COMPANY_EMAIL}. We typically respond within 24 hours.
                 </p>
               </form>
             </div>

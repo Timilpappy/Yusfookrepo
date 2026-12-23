@@ -126,9 +126,9 @@ const SOLUTIONS: SolutionItem[] = [
   {
     id: 'digital-ajo',
     insightTopicId: 'digital-ajo',
-    serviceMatch: 'Digital Ajo',
+    serviceMatch: 'Digital Ajo – The YUSCIRCLE',
     category: 'Cooperative & Savings',
-    title: 'Digital Ajo',
+    title: 'Digital Ajo – The YUSCIRCLE',
     bottleneck:
       'Informal rotational savings circles face lost paper cards, missed contributions, and payout disputes.',
     solution:

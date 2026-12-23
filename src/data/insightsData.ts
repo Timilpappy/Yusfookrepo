@@ -145,8 +145,8 @@ export const INSIGHT_TOPICS: InsightTopic[] = [
   {
     id: 'real-estate',
     serviceMatch: 'Flexible Real estate banking',
-    image: '/assets/images/insight-realestate.jpg',
-    imageAlt: 'Aerial view of estate land development and residential community',
+    image: '/src/assets/images/insight_real_estate_clean_ng_1798015146169.jpg',
+    imageAlt: 'Nigerian property advisor handing house keys to a smiling couple outside modern duplexes',
     title: 'Flexible Real Estate Banking',
     subtitle: 'When housing systems exclude instead of enable',
     paragraphs: [
@@ -210,8 +210,8 @@ export const INSIGHT_TOPICS: InsightTopic[] = [
     title: 'Incubation Centre & Knowledge Platform',
     subtitle: 'When ideas exist but evidence and structure are missing',
     paragraphs: [
-      "We often meet smart people and promising startups with great ideas, but they lack access to proper a, data, practical learning, and good mentors. Because of this, many of their ideas don't make real impact.",
-      'Many smart ideas fail to grow due to lack of structure, data, and support. With the right tools and small guidance, they can create real impact.',
+      'We often meet talented people and promising startups with great ideas, but they lack access to reliable data, practical learning, and experienced mentors. Without that support, many strong ideas struggle to create real impact.',
+      'With the right structure, research, and hands-on guidance, early ventures can turn ambition into measurable, lasting growth.',
     ],
     ctaLabel: 'SEE RESEARCH & CASE STUDIES',
     overviewLead:
@@ -319,20 +319,20 @@ export const INSIGHT_TOPICS: InsightTopic[] = [
   },
   {
     id: 'digital-ajo',
-    serviceMatch: 'Digital Ajo',
+    serviceMatch: 'Digital Ajo – The YUSCIRCLE',
     image: '/assets/images/insight-digital-ajo.jpg',
     imageAlt: 'Piggy bank and savings jar representing structured rotational savings',
-    title: 'Digital Ajo',
+    title: 'Digital Ajo – The YUSCIRCLE',
     subtitle: 'When traditional savings systems need transparency',
     paragraphs: [
-      'Rotational savings schemes remain powerful—but without structure, they are vulnerable to abuse and failure. Digital Ajo was developed in response to recurring challenges around record-keeping, trust and scalability.',
+      'Digital Ajo (Adashe, Isusu) brings structured record-keeping, verified member accountability, and transparent payout schedules to traditional rotational savings—so every circle runs on trust backed by clear rules.',
     ],
     boldLines: [
       'Our insights here focus on modernising informal finance without losing its social foundation.',
     ],
     ctaLabel: 'JOIN A CIRCLE',
     overviewLead:
-      'Digital Ajo brings structured record-keeping, verified member accountability, and transparent payout schedules to traditional rotational savings—so every circle runs on trust backed by clear rules.',
+      'Digital Ajo (Adashe, Isusu) brings structured record-keeping, verified member accountability, and transparent payout schedules to traditional rotational savings—so every circle runs on trust backed by clear rules.',
     sections: [
       {
         heading: 'Modernizing Rotational Savings Without Losing Community Trust',

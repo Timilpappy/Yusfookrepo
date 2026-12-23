@@ -232,7 +232,7 @@ export function InsightDetailPage({
       {isDigitalAjo && (
         <div className="border-t border-[#ECECEF]">
           <ConsultationSection
-            preselectedService="Digital Ajo"
+            preselectedService="Digital Ajo – The YUSCIRCLE"
             nameInputRef={nameInputRef}
           />
         </div>
