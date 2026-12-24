@@ -1,6 +1,6 @@
-import React from 'react';
 import { ArrowRightLong } from './Icons';
 import { INSIGHT_TOPICS } from '../data/insightsData';
+import { InsightImageCarousel } from './InsightImageCarousel';
 
 interface InsightsPageProps {
   onSelectTopic: (topicId: string) => void;
@@ -48,19 +48,19 @@ export function InsightsPage({ onSelectTopic }: InsightsPageProps) {
       <section className="w-full bg-[#FCFCFD] py-[64px] md:py-[88px]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[116px]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12 items-stretch">
-            {INSIGHT_TOPICS.map((card) => (
+            {INSIGHT_TOPICS.map((card, cardIdx) => (
               <article
                 key={card.id}
                 className="bg-white border border-[#ECECEF] rounded-[12px] p-6 sm:p-8 shadow-[0_6px_24px_rgba(2,3,32,0.05)] flex flex-col"
               >
-                <div className="w-full aspect-[1186/949] overflow-hidden bg-neutral-100">
-                  <img
-                    src={card.image}
-                    alt={card.imageAlt}
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                </div>
+                <InsightImageCarousel
+                  slides={card.gallery}
+                  intervalMs={4800}
+                  staggerMs={cardIdx * 750}
+                  aspectClassName="aspect-[1186/949]"
+                  roundedClassName="rounded-[8px]"
+                  onSlideClick={() => onSelectTopic(card.id)}
+                />
 
                 <h2 className="text-[22px] sm:text-[24px] font-bold text-[#020320] leading-[1.25] mt-6 mb-1.5">
                   <button

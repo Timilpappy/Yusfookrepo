@@ -53,9 +53,48 @@
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee-left,
-  .animate-marquee-right {
-    animation: none;
+@keyframes insight-ken-burns {
+  0% {
+    transform: scale(1.01);
+  }
+  100% {
+    transform: scale(1.08);
   }
 }
+
+@keyframes insight-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-insight-zoom {
+  animation: insight-ken-burns 5.2s ease-out forwards;
+}
+
+.animate-insight-progress {
+  transform-origin: left center;
+  animation: insight-progress-fill var(--insight-interval, 4800ms) linear forwards;
+}
+
+.insight-carousel[data-paused='true'] .animate-insight-zoom,
+.insight-carousel[data-paused='true'] .animate-insight-progress {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-insight-zoom,
+  .animate-insight-progress {
+    animation: none;
+  }
+
+  .animate-insight-progress {
+    transform: scaleX(1);
+  }
+}
+

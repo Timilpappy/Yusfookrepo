@@ -1,4 +1,3 @@
-import React from 'react';
 
 export function ArrowRightLong({ className = 'w-6 h-4' }: { className?: string }) {
   return (

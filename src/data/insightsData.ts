@@ -11,11 +11,18 @@ export interface InsightCaseStudy {
   outcome: string;
 }
 
+export interface InsightImageSlide {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
 export interface InsightTopic {
   id: string;
   serviceMatch: string;
   image: string;
   imageAlt: string;
+  gallery: InsightImageSlide[];
   title: string;
   subtitle: string;
   paragraphs: string[];
@@ -34,41 +41,66 @@ export const INSIGHT_TOPICS: InsightTopic[] = [
     serviceMatch: 'Strategic & Management Consulting',
     image: '/assets/images/insight-strategy.jpg',
     imageAlt: 'Executive team reviewing financial scoreboard in boardroom',
-    title: 'Strategic & Management Consulting',
-    subtitle: 'When strategy exists but execution breaks down',
-    paragraphs: [
-      'Many organizations often invest time in strategy documents that never translate into action. We frequently encounter misalignment between leadership intent, operational capacity and governance structures.',
-      'Our consulting engagements focus on restoring execution discipline by clarifying priorities, redefining accountability and rebuilding operational coherence.',
+    gallery: [
+      {
+        src: '/assets/images/insight-strategy.jpg',
+        alt: 'Executive team reviewing financial scoreboard in boardroom',
+        caption: 'Translating strategic goals into clear operational scorecards',
+      },
+      {
+        src: '/src/assets/images/insight_strategy_boardroom_ng_1798127308601.jpg',
+        alt: 'Nigerian management consultants and directors reviewing growth strategy in a Lagos boardroom',
+        caption: 'Leadership alignment and governance planning sessions',
+      },
+      {
+        src: '/src/assets/images/process_analysis_review_ng_1797857008290.jpg',
+        alt: 'Advisory specialists examining performance charts and financial reports',
+        caption: 'Evidence-led performance reviews and resource allocation',
+      },
     ],
+    title: 'Strategic & Management Consulting',
+    subtitle: 'Turning Strategic Thinking into Sustainable Performance.',
+    paragraphs: [
+      'Many organisations have ambitions but struggle with execution, operational inefficiencies, weak structures and complex business decisions.',
+      'At YUSFOOK, we bridge the gap between strategy and execution through research-driven insights, sound management practices and practical business solutions.',
+    ],
+    boldLines: ['Think Strategically. Manage Effectively. Grow Sustainably.'],
     ctaLabel: 'SEE CASE STUDIES',
     overviewLead:
-      'A strategy only creates value when teams know what to execute, how decisions are governed, and which metrics prove progress every week.',
+      'Turning Strategic Thinking into Sustainable Performance. We help businesses and institutions strengthen their operations, improve performance, manage resources and build systems for sustainable growth.',
     sections: [
       {
-        heading: 'Why Good Strategies Stall in Practice',
+        heading: 'Bridging Strategy and Execution',
         body: [
-          'Across growing enterprises and established institutions, strategic plans frequently fail not because the vision is flawed, but because day-to-day operations remain disconnected from executive priorities.',
-          'Departments operate in silos, reporting rhythms are inconsistent, and key initiatives lack clear ownership—leaving leadership frustrated by slow follow-through despite heavy planning investment.',
+          'Many organisations have ambitions but struggle with execution, operational inefficiencies, weak structures and complex business decisions.',
+          'At YUSFOOK, we bridge the gap between strategy and execution through research-driven insights, sound management practices and practical business solutions.',
+          'We help businesses and institutions strengthen their operations, improve performance, manage resources and build systems for sustainable growth.',
         ],
       },
       {
-        heading: 'The Yusfook Execution Framework',
-        body: [
-          'We translate high-level strategic goals into practical operating blueprints with clear accountability lines, governance checkpoints, and measurable departmental KPIs.',
-        ],
+        heading: 'What We Enable',
+        body: [],
         bullets: [
-          'Diagnostic audit of leadership alignment, org roles, and decision bottlenecks',
-          '90-day and annual execution roadmaps tied directly to operational budgets',
-          'Departmental KPI scorecards and structured executive review cadences',
-          'Governance charters and SOP documentation so standards outlast individuals',
+          'Strategic Planning: Business strategy, growth planning and organisational direction.',
+          'Management Consulting: Improving organisational structures, processes and performance.',
+          'Financial & Business Advisory: Strengthening financial decisions, resource allocation and business sustainability.',
+          'Performance Management: Developing systems for accountability, efficiency and measurable results.',
+          'Risk & Governance: Strengthening internal controls, compliance and institutional resilience.',
+        ],
+      },
+      {
+        heading: 'Our Impact',
+        body: [
+          'Supporting SDG 8 – Decent Work and Economic Growth through productive enterprises, improved organisational performance and sustainable business development.',
+          'Think Strategically. Manage Effectively. Grow Sustainably.',
         ],
       },
     ],
     keyHighlights: [
-      'Leadership & Departmental Alignment',
-      'Operational Governance & SOP Design',
-      'KPI Scorecards & Execution Cadence',
-      'Resource & Capital Allocation Discipline',
+      'Strategic Planning & Direction',
+      'Management Consulting & Structure',
+      'Financial & Business Advisory',
+      'Performance, Risk & Governance',
     ],
     whoBenefits: [
       'Mid-to-large companies scaling across multiple departments or branches',
@@ -90,42 +122,67 @@ export const INSIGHT_TOPICS: InsightTopic[] = [
     serviceMatch: 'YUSCOOP – Cooperative Finance',
     image: '/assets/images/insight-yuscoop.jpg',
     imageAlt: 'Two business partners shaking hands on cooperative agreement',
-    title: 'YUSCOOP – Cooperative Finance',
-    subtitle: 'When collective savings lack structure and trust',
-    paragraphs: [
-      'Many cooperatives and associations manage significant pooled funds without adequate governance, records or risk controls. This exposes members to loss and erodes trust.',
-      'Through YUSCOOP, we have supported structured cooperative systems that prioritise transparency, accountability and member confidence.',
+    gallery: [
+      {
+        src: '/assets/images/insight-yuscoop.jpg',
+        alt: 'Two business partners shaking hands on cooperative agreement',
+        caption: 'Building trust-backed cooperative financing agreements',
+      },
+      {
+        src: '/src/assets/images/insight_yuscoop_meeting_ng_1798127308939.jpg',
+        alt: 'Nigerian cooperative society members smiling and discussing shared growth plans',
+        caption: 'Collective savings and community-driven empowerment',
+      },
+      {
+        src: '/src/assets/images/hero_slide_coop_ng_1798015128699.jpg',
+        alt: 'Cooperative management team reconciling financial schedules and member reports',
+        caption: 'Structured oversight and transparent member records',
+      },
     ],
+    title: 'YUSCOOP – Cooperative Finance',
+    subtitle: 'Collective Strength. Shared Opportunities. Sustainable Empowerment.',
+    paragraphs: [
+      'Access to finance remains a challenge for individuals, entrepreneurs and small businesses. Conventional financing structures often leave many underserved.',
+      'YUSCOOP promotes a cooperative approach to finance, bringing people together to build financial capacity, access structured financing opportunities and support one another through collective participation.',
+    ],
+    boldLines: ['Together, We Finance Possibilities.', 'YUSCOOP – Collective Finance. Shared Progress.'],
     ctaLabel: 'SEE CASE STUDIES',
     overviewLead:
-      'YUSCOOP provides cooperatives, trade unions, and member associations with the institutional controls, transparent ledgers, and credit discipline needed to protect and grow pooled capital.',
+      'Through cooperative savings, accessible financing solutions and responsible financial management, we encourage financial inclusion, shared responsibility and community empowerment.',
     sections: [
       {
-        heading: 'Everything You Need to Know About YUSCOOP',
+        heading: 'Cooperative Finance Built for Shared Progress',
         body: [
-          'Collective savings and cooperative societies remain one of the most resilient vehicles for community wealth creation and affordable member credit. However, as membership and pooled funds grow, informal notebooks, single-signatory accounts, and undocumented loan approvals introduce severe risk.',
-          'YUSCOOP – Cooperative Finance bridges the gap between community solidarity and modern financial governance. We help cooperatives formalize their bylaws, reconcile member equity, institute dual-control treasury workflows, and manage member lending responsibly.',
+          'Access to finance remains a challenge for individuals, entrepreneurs and small businesses. Conventional financing structures often leave many underserved.',
+          'YUSCOOP promotes a cooperative approach to finance, bringing people together to build financial capacity, access structured financing opportunities and support one another through collective participation.',
+          'Through cooperative savings, accessible financing solutions and responsible financial management, we encourage financial inclusion, shared responsibility and community empowerment.',
         ],
       },
       {
-        heading: 'Core Pillars of YUSCOOP Cooperative Structure',
-        body: [
-          'Every YUSCOOP engagement equips executive committees and members with verifiable systems so every naira contributed, lent, or reinvested is fully accounted for.',
-        ],
+        heading: 'What We Enable',
+        body: [],
         bullets: [
-          'Standardized member ledger architecture tracking savings, shares, and dividend entitlements',
-          'Clear credit underwriting rules, guarantor verification, and repayment monitoring',
-          'Separation of duties and multi-signature treasury governance to eliminate fund misuse',
-          'Periodic audit-ready financial statements shared transparently with all members',
-          'Structured surplus allocation for member dividends, reserves, and group investments',
+          'Cooperative Savings: Encouraging collective financial discipline and participation.',
+          'Accessible Financing: Creating alternative financing opportunities for members.',
+          'Community Empowerment: Using collective strength to expand economic opportunities.',
+          'Financial Inclusion: Supporting access to financial services for underserved individuals and businesses.',
+          'Responsible Finance: Promoting transparency, accountability and sustainable financial practices.',
+        ],
+      },
+      {
+        heading: 'Our Impact',
+        body: [
+          'Advancing SDG 8 – Decent Work and Economic Growth and SDG 10 – Reduced Inequalities through inclusive financial opportunities and collective economic empowerment.',
+          'Together, We Finance Possibilities.',
+          'YUSCOOP – Collective Finance. Shared Progress.',
         ],
       },
     ],
     keyHighlights: [
-      'Auditable Member Contribution & Loan Ledgers',
-      'Transparent Credit & Risk Controls',
-      'Cooperative Bylaws & Governance Setup',
-      'Member Dividend & Surplus Management',
+      'Cooperative Savings & Discipline',
+      'Accessible Member Financing',
+      'Community Empowerment & Inclusion',
+      'Responsible, Transparent Finance',
     ],
     whoBenefits: [
       'Workplace & staff cooperative thrift and credit societies',
@@ -145,47 +202,73 @@ export const INSIGHT_TOPICS: InsightTopic[] = [
   {
     id: 'real-estate',
     serviceMatch: 'Flexible Real estate banking',
-    image: '/src/assets/images/insight_real_estate_clean_ng_1798015146169.jpg',
-    imageAlt: 'Nigerian property advisor handing house keys to a smiling couple outside modern duplexes',
+    image: '/src/assets/images/insight_land_handover_ng_1798127306850.jpg',
+    imageAlt: 'Nigerian property advisor handing official land deed documents to a buyer on open green farmland',
+    gallery: [
+      {
+        src: '/src/assets/images/insight_land_handover_ng_1798127306850.jpg',
+        alt: 'Nigerian property advisor handing official land deed documents to a buyer on open green farmland',
+        caption: 'Verified land documentation handover on cleared farmland plots',
+      },
+      {
+        src: '/src/assets/images/insight_real_estate_clean_ng_1798015146169.jpg',
+        alt: 'Nigerian property advisor handing house keys to a smiling couple outside modern duplexes',
+        caption: 'Flexible home ownership pathways through Buy Now Build Pay Later',
+      },
+      {
+        src: '/src/assets/images/hero_slide_realestate_ng_1798015130292.jpg',
+        alt: 'Real estate advisors reviewing residential estate plans overlooking modern apartment buildings',
+        caption: 'Developer liquidity and structured residential project financing',
+      },
+    ],
     title: 'Flexible Real Estate Banking',
-    subtitle: 'When housing systems exclude instead of enable',
+    subtitle: 'Making Property Ownership and Development More Accessible.',
     paragraphs: [
-      'In many urban markets, housing remains inaccessible because financing structures are rigid and front-loaded. Developers face stalled cash flow, asset owners struggle with under-utilized properties, and occupants are locked out by high entry costs.',
-      'Our flexible real estate banking approach restructures access to housing by aligning payments with real income capacity, improving documentation and reducing financial pressure; making decent housing achievable without breaking the bank.',
+      'Traditional property financing often creates barriers through high upfront costs, rigid payment structures and limited financing options.',
+      'At YUSFOOK, we rethink real estate financing by creating flexible pathways that connect property ownership, development and sustainable financing.',
     ],
     boldLines: [
-      'This directly supports SDG 11 by promoting inclusive, affordable and sustainable urban living.',
-      'Buy Now – Build – Pay Later',
+      'Own. Build. Pay Flexibly.',
+      'YUSFOOK – Sustainable Real Estate Banking That Works.',
     ],
     ctaLabel: 'SEE CASE STUDIES',
     overviewLead:
-      'Under our Buy Now – Build – Pay Later model, we align land acquisition, phased construction capital, and occupant repayment schedules with real cash-flow capacity.',
+      'Buy Now Build Pay Later — enabling individuals to access property, developers to improve cash flow, and asset owners to unlock property value through structured and flexible payment solutions.',
     sections: [
       {
-        heading: 'Breaking the Rigid Housing Finance Bottleneck',
+        heading: 'Buy Now Build Pay Later',
         body: [
-          'Traditional property acquisition demands heavy lump-sum upfront deposits that exclude creditworthy earners, while developers battle high financing costs that freeze promising sites mid-construction.',
-          'Yusfook’s Flexible Real Estate Banking structures phased capital partnerships between landowners, developers, and verified off-takers—turning idle plots and stalled structures into completed, livable homes.',
+          'Traditional property financing often creates barriers through high upfront costs, rigid payment structures and limited financing options.',
+          'At YUSFOOK, we rethink real estate financing by creating flexible pathways that connect property ownership, development and sustainable financing.',
+          'Our approach enables individuals to access property, developers to improve cash flow, and asset owners to unlock property value through structured and flexible payment solutions.',
+          'We are making real estate more accessible, inclusive and financially sustainable.',
         ],
       },
       {
-        heading: 'How Buy Now – Build – Pay Later Works',
-        body: [
-          'Our transaction architecture protects every stakeholder through verified title documentation, milestone-based construction disbursements, and predictable repayment plans.',
-        ],
+        heading: 'What We Enable',
+        body: [],
         bullets: [
-          'Title verification and structured documentation before capital commitment',
-          'Milestone-linked development financing that keeps builders funded to completion',
-          'Income-aligned installment plans tailored to salaried professionals and business owners',
-          'Direct alignment with UN SDG 11 for inclusive, safe, and sustainable urban communities',
+          'Flexible Property Ownership: Payment structures aligned with individual financial capacity.',
+          'Buy-Build-Pay-Later: Alternative pathways to property acquisition and development.',
+          'Real Estate Financing: Sustainable financing solutions for property-related needs.',
+          'Asset Utilisation: Unlocking value from underutilised properties.',
+          'Structured Property Transactions: Supporting transparency, documentation and responsible ownership.',
+        ],
+      },
+      {
+        heading: 'Our Impact',
+        body: [
+          'Advancing SDG 11 – Sustainable Cities and Communities through more inclusive access to housing and sustainable urban development.',
+          'Own. Build. Pay Flexibly.',
+          'YUSFOOK – Sustainable Real Estate Banking That Works.',
         ],
       },
     ],
     keyHighlights: [
-      'Buy Now – Build – Pay Later Structure',
-      'Milestone-Driven Developer Liquidity',
-      'Income-Aligned Occupant Payment Plans',
-      'SDG 11 Sustainable Urban Housing Alignment',
+      'Buy Now Build Pay Later',
+      'Flexible Property Ownership',
+      'Developer Liquidity & Asset Utilisation',
+      'SDG 11 Sustainable Cities & Communities',
     ],
     whoBenefits: [
       'Estate developers seeking structured off-taker and milestone financing',
@@ -207,41 +290,66 @@ export const INSIGHT_TOPICS: InsightTopic[] = [
     serviceMatch: 'Incubation Center & Knowledge Platform',
     image: '/assets/images/insight-incubation.jpg',
     imageAlt: 'Founders and learners collaborating over books and research materials',
-    title: 'Incubation Centre & Knowledge Platform',
-    subtitle: 'When ideas exist but evidence and structure are missing',
-    paragraphs: [
-      'We often meet talented people and promising startups with great ideas, but they lack access to reliable data, practical learning, and experienced mentors. Without that support, many strong ideas struggle to create real impact.',
-      'With the right structure, research, and hands-on guidance, early ventures can turn ambition into measurable, lasting growth.',
+    gallery: [
+      {
+        src: '/assets/images/insight-incubation.jpg',
+        alt: 'Founders and learners collaborating over books and research materials',
+        caption: 'Research-backed learning and structured enterprise discovery',
+      },
+      {
+        src: '/src/assets/images/insight_incubation_mentors_ng_1798127308345.jpg',
+        alt: 'Nigerian mentor guiding young startup founders with laptops inside an innovation hub',
+        caption: 'Hands-on mentorship connecting founders with industry expertise',
+      },
+      {
+        src: '/src/assets/images/process_needs_workshop_ng_1797857005498.jpg',
+        alt: 'Two Nigerian entrepreneurs and advisors mapping out business plans together',
+        caption: 'Turning early concepts into sustainable, investment-ready ventures',
+      },
     ],
+    title: 'Incubation Centre & Knowledge Platform',
+    subtitle: 'Where Ideas Meet Evidence, Knowledge and Opportunity.',
+    paragraphs: [
+      'Great ideas need the right knowledge, research, guidance and support to become sustainable ventures.',
+      'At YUSFOOK, we bridge the gap between ideas and execution by providing access to research, professional expertise, mentorship and practical learning.',
+    ],
+    boldLines: ['Have an idea? Let’s build something meaningful.'],
     ctaLabel: 'SEE RESEARCH & CASE STUDIES',
     overviewLead:
-      'Our Incubation Centre & Knowledge Platform equips founders, students, and emerging builders with real market data, practical venture training, and seasoned advisory.',
+      'We empower individuals, startups and emerging businesses to develop innovative ideas, make informed decisions and build sustainable solutions.',
     sections: [
       {
-        heading: 'Closing the Gap Between Idea and Market Viability',
+        heading: 'Where Ideas Meet Evidence, Knowledge and Opportunity',
         body: [
-          'Ambition alone rarely survives early market friction. Founders often build products or launch services without validating unit economics, customer willingness to pay, or regulatory requirements.',
-          'Yusfook’s Incubation Centre combines structured business modeling, field research, and practitioner-led mentorship so early-stage builders test assumptions early and scale with evidence.',
+          'Great ideas need the right knowledge, research, guidance and support to become sustainable ventures.',
+          'At YUSFOOK, we bridge the gap between ideas and execution by providing access to research, professional expertise, mentorship and practical learning.',
+          'We empower individuals, startups and emerging businesses to develop innovative ideas, make informed decisions and build sustainable solutions.',
         ],
       },
       {
-        heading: 'What Founders Gain Inside the Platform',
-        body: [
-          'Participants move through practical, milestone-based modules focused on real operational readiness rather than abstract theory.',
-        ],
+        heading: 'What We Enable',
+        body: [],
         bullets: [
-          'Applied market research and customer discovery sprints backed by real local data',
-          'Financial modeling, pricing design, and basic compliance setup from day one',
-          'One-on-one mentorship with experienced operators, finance leads, and sector advisors',
-          'Investment and partner readiness reviews to connect viable ventures with capital',
+          'Research & Evidence: Data-driven insights and research support.',
+          'Innovation & Enterprise: Developing and strengthening business ideas.',
+          'Mentorship: Professional guidance and knowledge sharing.',
+          'Capacity Development: Building skills and institutional capabilities.',
+          'Strategic Partnerships: Connecting people, businesses and institutions.',
+        ],
+      },
+      {
+        heading: 'Our Vision',
+        body: [
+          'To create a knowledge-driven ecosystem where ideas become innovation, innovation creates opportunities, and knowledge drives sustainable development.',
+          'Have an idea? Let’s build something meaningful.',
         ],
       },
     ],
     keyHighlights: [
-      'Data-Backed Market Validation',
-      'Practical Venture Curriculum',
-      'Dedicated Operator Mentorship',
-      'Investor & Partner Readiness',
+      'Research & Evidence Support',
+      'Innovation & Enterprise Development',
+      'Mentorship & Capacity Building',
+      'Strategic Partnerships Ecosystem',
     ],
     whoBenefits: [
       'Early-stage startups turning prototypes into revenue-generating businesses',
@@ -263,6 +371,23 @@ export const INSIGHT_TOPICS: InsightTopic[] = [
     serviceMatch: 'Business Advisory',
     image: '/assets/images/insight-advisory.jpg',
     imageAlt: 'Business advisor discussing operational growth with client',
+    gallery: [
+      {
+        src: '/assets/images/insight-advisory.jpg',
+        alt: 'Business advisor discussing operational growth with client',
+        caption: 'Practical guidance for businesses scaling beyond informal systems',
+      },
+      {
+        src: '/src/assets/images/insight_advisory_sme_ng_1798127307543.jpg',
+        alt: 'Nigerian business advisor reviewing financial visibility plans with an entrepreneur',
+        caption: 'Strengthening cash-flow visibility and internal controls',
+      },
+      {
+        src: '/src/assets/images/hero_about_ng_1797857737131.jpg',
+        alt: 'Executive team collaborating around a boardroom table overlooking Lagos',
+        caption: 'Building resilient governance and delegated leadership',
+      },
+    ],
     title: 'Business Advisory',
     subtitle: 'When businesses grow faster than their structure',
     paragraphs: [
@@ -322,43 +447,71 @@ export const INSIGHT_TOPICS: InsightTopic[] = [
     serviceMatch: 'Digital Ajo – The YUSCIRCLE',
     image: '/assets/images/insight-digital-ajo.jpg',
     imageAlt: 'Piggy bank and savings jar representing structured rotational savings',
+    gallery: [
+      {
+        src: '/assets/images/insight-digital-ajo.jpg',
+        alt: 'Piggy bank and savings jar representing structured rotational savings',
+        caption: 'Disciplined rotational savings built around clear rules',
+      },
+      {
+        src: '/src/assets/images/insight_ajo_digital_ng_1798127308897.jpg',
+        alt: 'Three smiling Nigerian professionals checking their digital savings circle together on a smartphone',
+        caption: 'Digital transparency and accountability in every YUSCIRCLE payout',
+      },
+      {
+        src: '/src/assets/images/process_impl_teamwork_ng_1797857008109.jpg',
+        alt: 'Team reviewing structured contribution milestones and payout calendars',
+        caption: 'Organised savings cycles and predictable community payouts',
+      },
+    ],
     title: 'Digital Ajo – The YUSCIRCLE',
-    subtitle: 'When traditional savings systems need transparency',
+    subtitle: 'Collective Savings. Shared Opportunities. Financial Empowerment.',
     paragraphs: [
-      'Digital Ajo (Adashe, Isusu) brings structured record-keeping, verified member accountability, and transparent payout schedules to traditional rotational savings—so every circle runs on trust backed by clear rules.',
+      'Saving towards financial goals can be challenging without structure and consistency.',
+      'The YUSCIRCLE brings the traditional Ajo concept into a structured digital environment, enabling members to contribute collectively and access their scheduled savings payouts.',
     ],
     boldLines: [
-      'Our insights here focus on modernising informal finance without losing its social foundation.',
+      'Save Together. Grow Together. Progress Together.',
+      'YUSCIRCLE – A Smarter Way to Do Ajo.',
     ],
     ctaLabel: 'JOIN A CIRCLE',
     overviewLead:
-      'Digital Ajo (Adashe, Isusu) brings structured record-keeping, verified member accountability, and transparent payout schedules to traditional rotational savings—so every circle runs on trust backed by clear rules.',
+      'Built around collective participation, transparency and financial discipline, YUSCIRCLE creates an organised approach to savings and shared financial support.',
     sections: [
       {
-        heading: 'Modernizing Rotational Savings Without Losing Community Trust',
+        heading: 'Redefining Community Savings Through Structure',
         body: [
-          'For generations, Ajo and rotational savings circles have helped individuals, traders, and salaried workers accumulate lump-sum capital for business inventory, school fees, rent, and asset purchases without predatory interest.',
-          'Yet traditional paper-card and verbal arrangements break down when records go missing, contribution dates slip, or payout order disputes arise. Digital Ajo preserves the social solidarity of rotational savings while eliminating the friction and vulnerability of informal tracking.',
+          'Saving towards financial goals can be challenging without structure and consistency.',
+          'The YUSCIRCLE brings the traditional Ajo concept into a structured digital environment, enabling members to contribute collectively and access their scheduled savings payouts.',
+          'Built around collective participation, transparency and financial discipline, YUSCIRCLE creates an organised approach to savings and shared financial support.',
+          'We are redefining community savings through technology, structure and collective responsibility.',
         ],
       },
       {
-        heading: 'How Joining a Digital Ajo Circle Works',
-        body: [
-          'Whether you are joining an existing vetted circle or organizing one for your workplace, trade group, or community, every circle operates with clear structure from day one.',
-        ],
+        heading: 'What We Enable',
+        body: [],
         bullets: [
-          'Verified member onboarding with clear circle terms, contribution amounts, and cycle dates',
-          'Real-time digital contribution logs visible to members—no lost cards or disputed entries',
-          'Predictable, transparent rotational payout calendar agreed before the cycle begins',
-          'Dedicated coordination and support from Yusfook to keep circles disciplined and accountable',
+          'Digital Savings Cycles: Structured contribution and payout arrangements.',
+          'Collective Financial Support: Members support one another through shared participation.',
+          'Flexible Contribution Plans: Different contribution levels to accommodate members.',
+          'Structured Management: Organised cycles, payment tracking and accountability.',
+          'Community Empowerment: Turning collective financial strength into individual opportunities.',
+        ],
+      },
+      {
+        heading: 'Our Impact',
+        body: [
+          'Supporting SDG 8 – Decent Work and Economic Growth and SDG 10 – Reduced Inequalities through inclusive financial participation.',
+          'Save Together. Grow Together. Progress Together.',
+          'YUSCIRCLE – A Smarter Way to Do Ajo.',
         ],
       },
     ],
     keyHighlights: [
-      'Transparent Digital Contribution Records',
-      'Verified Circle Rules & Payout Schedules',
-      'Zero Paper-Card Losses or Guesswork',
-      'Built for Traders, Professionals & Groups',
+      'Digital Savings Cycles & Payouts',
+      'Flexible Contribution Plans',
+      'Structured Tracking & Accountability',
+      'SDG 8 & SDG 10 Inclusive Savings',
     ],
     whoBenefits: [
       'Individuals building disciplined savings toward rent, tuition, or personal milestones',

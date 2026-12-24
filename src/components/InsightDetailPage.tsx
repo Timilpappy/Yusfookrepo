@@ -3,6 +3,7 @@ import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { ArrowRightLong } from './Icons';
 import { INSIGHT_TOPICS, InsightTopic } from '../data/insightsData';
 import { ConsultationSection } from './ConsultationSection';
+import { InsightImageCarousel } from './InsightImageCarousel';
 
 interface InsightDetailPageProps {
   topic: InsightTopic;
@@ -73,12 +74,14 @@ export function InsightDetailPage({
             {/* Main Editorial Write-Up */}
             <div className="lg:col-span-8 space-y-10">
               <div className="bg-white border border-[#ECECEF] rounded-[18px] p-6 sm:p-8 shadow-[0_6px_24px_rgba(2,3,32,0.04)]">
-                <div className="w-full aspect-[16/9] overflow-hidden rounded-[12px] bg-neutral-100 mb-7">
-                  <img
-                    src={topic.image}
-                    alt={topic.imageAlt}
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
+                <div className="mb-7">
+                  <InsightImageCarousel
+                    key={topic.id}
+                    slides={topic.gallery}
+                    intervalMs={5000}
+                    aspectClassName="aspect-[16/9]"
+                    roundedClassName="rounded-[12px]"
+                    showCaption
                   />
                 </div>
 

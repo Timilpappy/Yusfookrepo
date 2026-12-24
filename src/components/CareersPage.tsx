@@ -31,7 +31,7 @@ interface CareersPageProps {
 type RoleDepartment =
   | 'All Roles'
   | 'Consulting & Advisory'
-  | 'Cooperative & Finance'
+  | 'Finance'
   | 'Operations & Tech';
 
 interface OpenRole {
@@ -84,7 +84,7 @@ export const OPEN_ROLES: OpenRole[] = [
   {
     id: 'yuscoop-finance-officer',
     title: 'Cooperative Finance Officer (YUSCOOP)',
-    department: 'Cooperative & Finance',
+    department: 'Finance',
     location: 'Ogbomosho / Field',
     type: 'Full-Time',
     experience: '2–4 years',
@@ -104,7 +104,7 @@ export const OPEN_ROLES: OpenRole[] = [
   {
     id: 'digital-ajo-coordinator',
     title: 'Digital Ajo Coordinator (The YUSCIRCLE)',
-    department: 'Cooperative & Finance',
+    department: 'Finance',
     location: 'Ogbomosho / Remote',
     type: 'Full-Time',
     experience: '1–2 years',
@@ -122,6 +122,46 @@ export const OPEN_ROLES: OpenRole[] = [
     ],
   },
   {
+    id: 'portfolio-manager',
+    title: 'Portfolio Manager',
+    department: 'Finance',
+    location: 'Ogbomosho / Hybrid',
+    type: 'Full-Time',
+    experience: '3–6 years',
+    summary:
+      'Oversee investment and financing portfolios across client advisory, real estate structures, and pooled financial programmes to balance growth, liquidity, and risk.',
+    responsibilities: [
+      'Monitor portfolio performance, asset allocation, and return benchmarks regularly',
+      'Assess credit, market, and concentration risks across active financing commitments',
+      'Prepare transparent performance reports and strategic rebalancing recommendations',
+    ],
+    requirements: [
+      'Proven experience in portfolio management, asset management, or corporate finance',
+      'Strong quantitative analysis, risk modeling, and stakeholder reporting skills',
+      'Relevant degree or professional certification (e.g., CFA, ICAN, ACCA) is a plus',
+    ],
+  },
+  {
+    id: 'researcher',
+    title: 'Researcher',
+    department: 'Consulting & Advisory',
+    location: 'Ogbomosho / Hybrid',
+    type: 'Full-Time',
+    experience: '1–4 years',
+    summary:
+      'Generate evidence-based market, economic, and sector research powering client strategies, published case studies, and the Incubation Centre & Knowledge Platform.',
+    responsibilities: [
+      'Design and execute field surveys, stakeholder interviews, and desk research studies',
+      'Synthesize quantitative and qualitative data into clear executive briefs and reports',
+      'Support consulting teams and incubated ventures with reliable market evidence',
+    ],
+    requirements: [
+      'Strong background in Economics, Statistics, Development Studies, or Business Research',
+      'Sharp analytical writing, data visualization, and critical thinking skills',
+      'Comfort turning complex findings into practical recommendations for decision-makers',
+    ],
+  },
+  {
     id: 'real-estate-financing-associate',
     title: 'Real Estate Financing Associate',
     department: 'Consulting & Advisory',
@@ -129,7 +169,7 @@ export const OPEN_ROLES: OpenRole[] = [
     type: 'Full-Time',
     experience: '2–5 years',
     summary:
-      'Structure Buy Now – Build – Pay Later transactions connecting landowners, developers, and aspiring occupants with achievable payment plans.',
+      'Structure Buy Now Build Pay Later transactions connecting landowners, developers, and aspiring occupants with achievable payment plans.',
     responsibilities: [
       'Evaluate property feasibility, milestone budgets, and off-taker affordability models',
       'Coordinate title verification and transaction documentation with legal partners',
@@ -268,7 +308,7 @@ const HIRING_STEPS = [
 const FILTER_TABS: RoleDepartment[] = [
   'All Roles',
   'Consulting & Advisory',
-  'Cooperative & Finance',
+  'Finance',
   'Operations & Tech',
 ];
 
@@ -693,16 +733,31 @@ export function CareersPage({ onBackHome }: CareersPageProps) {
             </div>
 
             <div className="relative z-10 w-full px-6 sm:px-10 xl:px-16 py-16 md:py-20">
-              <div className="max-w-[700px]">
-                <h1 className="text-[36px] sm:text-[46px] xl:text-[52px] font-bold leading-[1.14] text-[#FE9000] mb-5 [text-wrap:balance]">
-                  Build Systems That Last — With Us
+              <div className="max-w-[780px]">
+                <h1 className="text-[34px] sm:text-[44px] xl:text-[50px] font-bold leading-[1.15] text-[#FE9000] mb-4 [text-wrap:balance]">
+                  Join Our Sustainability Movement
                 </h1>
 
-                <p className="text-[16.5px] sm:text-[18.5px] font-semibold leading-[1.58] text-white max-w-[640px]">
-                  Join a multidisciplinary team of analysts, cooperative finance builders, real
-                  estate advisors, and technologists strengthening institutions and communities across
-                  Nigeria.
+                <p className="text-[18px] sm:text-[21px] font-bold leading-[1.4] text-white mb-5">
+                  Be part of a team shaping a more sustainable future.
                 </p>
+
+                <div className="space-y-4 text-[15.5px] sm:text-[17px] font-medium leading-[1.62] text-white/95 max-w-[740px]">
+                  <p>
+                    At YUSFOOK Consulting &amp; Associates Ltd, we believe in creating solutions
+                    that bridge the gap between what is and what can be. We are building a
+                    forward-thinking organisation driven by innovation, collaboration, excellence
+                    and sustainable impact.
+                  </p>
+                  <p>
+                    We welcome passionate, creative and result-oriented individuals who are ready
+                    to challenge conventional thinking, develop new possibilities and contribute to
+                    meaningful change.
+                  </p>
+                  <p className="font-bold text-[#FE9000]">
+                    Your talent. Your ideas. Your impact. Together, we can make a difference.
+                  </p>
+                </div>
 
                 <div className="mt-9 flex flex-wrap items-center gap-4">
                   <button

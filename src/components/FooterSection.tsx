@@ -1,4 +1,3 @@
-import React from 'react';
 
 interface FooterSectionProps {
   onQuickLinkClick: (link: string) => void;

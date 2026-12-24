@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Building2,
   CheckCircle2,
@@ -253,7 +253,7 @@ export function AboutPage({
               </div>
               <p className="text-[16px] sm:text-[17px] font-semibold leading-[1.6] text-[#4E4E56]">
                 Our Mission is to help our clients achieve their objectives by providing innovative
-                and best in class service. We help our customers to see the world differently,
+                and best in class service. To help our customers to see the world differently,
                 unlock insights discover opportunities, infused the courage to act and act and
                 achieve the result that bridge “What is with can be”
               </p>

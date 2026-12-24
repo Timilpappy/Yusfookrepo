@@ -24,6 +24,8 @@ const ALLOWED_ROLES = new Set([
   'Business Advisory Analyst',
   'Cooperative Finance Officer (YUSCOOP)',
   'Digital Ajo Coordinator (The YUSCIRCLE)',
+  'Portfolio Manager',
+  'Researcher',
   'Real Estate Financing Associate',
   'Incubation Programme Associate',
   'Systems & Software Specialist',
