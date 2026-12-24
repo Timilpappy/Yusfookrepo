@@ -16,6 +16,7 @@ import { InsightsPage } from './components/InsightsPage';
 import { InsightDetailPage } from './components/InsightDetailPage';
 import { SolutionsPage } from './components/SolutionsPage';
 import { StructurePage } from './components/StructurePage';
+import { CareersPage } from './components/CareersPage';
 import { INSIGHT_TOPICS } from './data/insightsData';
 import { ConsultationSection } from './components/ConsultationSection';
 import { FooterSection } from './components/FooterSection';
@@ -27,7 +28,8 @@ type PageRoute =
   | 'insights'
   | 'insight-detail'
   | 'solution'
-  | 'structure';
+  | 'structure'
+  | 'career';
 
 function parseHash(): { page: PageRoute; topicId: string | null } {
   const hash = window.location.hash;
@@ -36,6 +38,7 @@ function parseHash(): { page: PageRoute; topicId: string | null } {
   if (hash === '#insights') return { page: 'insights', topicId: null };
   if (hash === '#solution') return { page: 'solution', topicId: null };
   if (hash === '#structure') return { page: 'structure', topicId: null };
+  if (hash === '#career') return { page: 'career', topicId: null };
   if (hash.startsWith('#insights/')) {
     const id = hash.slice('#insights/'.length);
     if (INSIGHT_TOPICS.some((t) => t.id === id)) {
@@ -102,7 +105,7 @@ export default function App() {
   };
 
   const navigateToPage = (
-    targetPage: 'about' | 'who-we-serve' | 'insights' | 'solution' | 'structure'
+    targetPage: 'about' | 'who-we-serve' | 'insights' | 'solution' | 'structure' | 'career'
   ) => {
     const hashMap = {
       about: '#about',
@@ -110,6 +113,7 @@ export default function App() {
       insights: '#insights',
       solution: '#solution',
       structure: '#structure',
+      career: '#career',
     } as const;
     const hash = hashMap[targetPage];
     setPage(targetPage);
@@ -219,6 +223,10 @@ export default function App() {
       handleConsultationScroll();
       return;
     }
+    if (link === 'Career') {
+      navigateToPage('career');
+      return;
+    }
   };
 
   const activeTopic =
@@ -283,6 +291,8 @@ export default function App() {
               nameInputRef={nameInputRef}
             />
           </>
+        ) : page === 'career' ? (
+          <CareersPage onBackHome={() => navigateToHome()} />
         ) : (
           <>
             <HeroSection onPrimaryCta={handleConsultationScroll} />
